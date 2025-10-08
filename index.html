@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Estilo Dinâmico com v-bind:style</title>
+  <script src="https://unpkg.com/vue@3"></script>
+</head>
+<body>
+  <div id="app">
+    <div :style="estiloDinamico">
+      <h2>Texto Estilizado</h2>
+      <p>Esse bloco está sendo estilizado com `v-bind:style` 🎨</p>
+    </div>
+
+    <hr>
+
+    <label>Cor de fundo:
+      <input v-model="estilos.backgroundColor" type="color">
+    </label>
+    <br>
+    <label>Tamanho da fonte:
+      <input v-model="estilos.fontSize" type="text" placeholder="ex: 18px">
+    </label>
+  </div>
+
+  <script>
+    const app = Vue.createApp({
+      data() {
+        return {
+          estilos: {
+            backgroundColor: '#fce4ec',
+            color: '#333',
+            padding: '16px',
+            fontSize: '16px',
+            borderRadius: '8px'
+          }
+        };
+      },
+      computed: {
+        estiloDinamico() {
+          return this.estilos;
+        }
+      }
+    });
+
+    app.mount('#app');
+  </script>
+</body>
+</html>
